@@ -14,7 +14,7 @@ Two ways to run it:
 - Node 22.23.4 or newer (or 24.22.1+, 26.12.1+). Older releases have a Brotli bug that one of the parsers openly complains about.
 - A Filen account.
 - For the online gateway: an ngrok account (the free plan gives you one static domain) and `ngrok.exe` installed.
-- For the control GUI: Windows and AutoHotkey v2. Yes, Windows only. No, we are not sorry.
+- For the control GUI: Windows. Either AutoHotkey v2 for `gateway.ahk`, or a Rust toolchain plus the MSVC build tools and Windows SDK for the native `gateway-gui`. Yes, Windows only. No, we are not sorry.
 
 ## Quickstart
 
@@ -117,15 +117,20 @@ Optional environment: `PORT`, `NGROK` (path to the binary), `BEEPER_URL`.
 
 Settings, Connectors, Advanced, enable Developer mode, create a connector, paste the URL, set authentication to **None**. ChatGPT caches the tool list when you create the connector. Change the tools and it will not notice. Delete the connector, add it again, and test in a new chat.
 
-### Control GUI (`gateway.ahk`)
+### Control GUIs
 
-Double-click it. Dark mode, because we are not animals.
+Two front ends for the same job. Pick one. They do not know about each other, so do not run both.
+
+- **`gateway.ahk`:** AutoHotkey v2. Double-click it.
+- **`gateway-gui/`:** a native Rust (egui) rewrite with a tray icon and no script interpreter. Build it with `cargo build --release` inside `gateway-gui/`. It finds `dist\online.js` by walking up from the exe, or from `GATEWAY_ROOT` if you set it.
+
+Both do the same things. Dark mode, because we are not animals.
 
 - Start and Stop, with live status for the gateway, the tunnel and Beeper Desktop.
 - A checkbox for Filen write access. It is ticked by default.
 - Copy buttons for each connector URL.
 - A collapsible live log of every request: route, method, tool, arguments, result and timing.
-- Hide to tray keeps everything running. The window's X button stops the gateway and ngrok too. That is intentional.
+- Hide to tray keeps everything running. Closing the window, or Exit in the tray menu, stops the gateway and ngrok too. That is intentional.
 
 ## Security model
 
@@ -151,14 +156,15 @@ Be honest with yourself about this part.
 | `src/downloads.ts` | per-file download links |
 | `src/safeFetch.ts` | the SSRF-guarded fetch |
 | `src/transcribe.ts`, `src/widget.ts` | the Gemini transcription route |
-| `gateway.ahk` | the control GUI |
+| `gateway.ahk` | the AutoHotkey control GUI |
+| `gateway-gui/` | the native Rust control GUI |
 
 ## Gotchas
 
 - Search matches names only. Content search would need an index that Filen does not maintain for us.
 - `filen_copy` is slow on purpose. Encrypted data has to travel to your machine and back.
 - Browser downloads on ngrok's free plan may show a one-time warning page. Click through.
-- This project depends on `@filen/sdk`, which is AGPL-3.0. Keep the repository private.
+- This project depends on `@filen/sdk`, which is AGPL-3.0, so this repository is AGPL-3.0 as well. See [License](#license).
 
 ## Scripts
 
@@ -170,3 +176,7 @@ Be honest with yourself about this part.
 | `npm run online` | Start the gateway and tunnel |
 
 If something here does not work, re-read the section above it. The problem is probably still between your chair and your keyboard.
+
+## License
+
+AGPL-3.0, full text in `LICENSE`. If you run a modified version as a network service, the AGPL says you owe your users the source. Do not email us about it.

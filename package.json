@@ -1,7 +1,7 @@
 {
   "name": "filen-mcp",
   "version": "1.0.0",
-  "description": "",
+  "description": "MCP server for a Filen drive: stdio, plus a public ngrok gateway for ChatGPT",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
@@ -12,7 +12,7 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "AGPL-3.0-only",
   "type": "module",
   "dependencies": {
     "@filen/sdk": "^0.4.2",
